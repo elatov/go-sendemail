@@ -71,7 +71,7 @@ func Send(content string, subject string) error {
 	// Send the message with a 10-second timeout
 	resp, email_err := mg.Send(ctx, message)
 	if email_err != nil {
-		log.Printf("The message content of the failed message: %v", message)
+		log.Printf("Failed to send email subject=%q to=%s body_len=%d", emailSubject, recipient, len(plainTextContent))
 		log.Fatal(email_err)
 		return email_err
 	}
